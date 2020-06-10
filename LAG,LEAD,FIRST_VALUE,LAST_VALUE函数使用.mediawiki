@@ -1,0 +1,260 @@
+-- LAG
+/**
+ * LAG,LEAD,FIRST_VALUE,LAST_VALUE 这几个函数不支持WINDOW子句。
+ * LAG(col,n,DEFAULT) 用于统计窗口内往上第n行值
+ * 第一个参数为列名，
+ * 第二个参数为往上第n行（可选，默认为1），
+ * 第三个参数为默认值（当往上第n行为NULL时候，取默认值，如不指定，则为NULL）
+ *
+ * 提示：在使用分析函数的过程中，要特别注意ORDER BY子句，用的不恰当，统计出的结果就不是你所期望的。
+ */
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+)
+
+SELECT cookieid,
+       createtime,
+       url,
+       row_number() over(partition by cookieid order by createtime) AS rn,
+       lag(createtime,1,'1970-01-01 00:00:00') over(partition by cookieid order by createtime) AS last_1_time,
+       lag(createtime,2) over(partition by cookieid order by createtime) AS last_2_time
+  FROM lgcookie;
+
+-- LEAD
+/**
+ * 与LAG相反
+ * LEAD(col,n,DEFAULT) 用于统计窗口内往下第n行值
+ * 第一个参数为列名，
+ * 第二个参数为往下第n行（可选，默认为1），
+ * 第三个参数为默认值（当往下第n行为NULL时候，取默认值，如不指定，则为NULL）
+ */
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+)
+
+SELECT cookieid,
+       createtime,
+       url,
+       row_number() over(partition by cookieid order by createtime) AS rn,
+       lead(createtime,1,'1970-01-01 00:00:00') over(partition by cookieid order by createtime) AS last_1_time,
+       lead(createtime,2) over(partition by cookieid order by createtime) AS last_2_time
+  FROM lgcookie;
+
+-- FIRST_VALUE
+// 取分组内排序后，截止到当前行，第一个值
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+)
+
+SELECT cookieid,
+       createtime,
+       url,
+       row_number() over(partition by cookieid order by createtime) AS rn,
+       first_value(url) over(partition by cookieid order by createtime) AS first_url
+  FROM lgcookie;
+
+-- LAST_VALUE
+// 取分组内排序后，截止到当前行，最后一个值
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+)
+
+SELECT cookieid,
+       createtime,
+       url,
+       row_number() over(partition by cookieid order by createtime) AS rn,
+       last_value(url) over(partition by cookieid order by createtime) AS last_url
+  FROM lgcookie;
+
+// 如果不指定ORDER BY，则默认按照记录在文件中的偏移量进行排序，会出现错误的结果
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+)
+
+SELECT cookieid,
+       createtime,
+       url,
+       row_number() over(partition by cookieid order by createtime) AS rn,
+       first_value(url) over(partition by cookieid) AS first_url
+  FROM lgcookie;
+
+// 如果想要取分组内排序后最后一个值，则需要变通一下
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+)
+
+SELECT cookieid,
+       createtime,
+       url,
+       row_number() over(partition by cookieid order by createtime) AS rn,
+       last_value(url) over(partition by cookieid order by createtime) AS last_url,
+       first_value(url) over(partition by cookieid order by createtime desc) AS last_url2  -- 获取到想要的值
+  FROM lgcookie;
