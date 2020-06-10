@@ -1,0 +1,12 @@
+/**
+ * 将值转换为键值对格式
+ */
+
+SET hive.exec.mode.local.auto=true;
+
+SELECT named_struct("name",stu.name,"age",stu.age) str
+  FROM (
+SELECT '张三' name,18 age
+ UNION ALL
+SELECT '李四' name,21 age
+) stu;
