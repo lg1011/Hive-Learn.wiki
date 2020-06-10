@@ -1,0 +1,137 @@
+/**
+ * SUM — 注意,结果和ORDER BY相关,默认为升序
+ * pv1: 分组内从起点到当前行的pv累积，如，11号的pv1=10号的pv+11号的pv, 12号=10号+11号+12号
+ * pv2: 同pv1
+ * pv3: 分组内(cookie1)所有的pv累加
+ * pv4: 分组内当前行+往前3行，如，11号=10号+11号， 12号=10号+11号+12号， 13号=10号+11号+12号+13号， 14号=11号+12号+13号+14号
+ * pv5: 分组内当前行+往前3行+往后1行，如，14号=11号+12号+13号+14号+15号=5+7+3+2+4=21
+ * pv6: 分组内当前行+往后所有行，如，13号=13号+14号+15号+16号=3+2+4+4=13，14号=14号+15号+16号=2+4+4=10
+ * 如果不指定ROWS BETWEEN,默认为从起点到当前行;
+ * 如果不指定ORDER BY，则将分组内所有值累加;
+ * 关键是理解ROWS BETWEEN含义,也叫做WINDOW子句：
+ * PRECEDING：往前
+ * FOLLOWING：往后
+ * CURRENT ROW：当前行
+ * UNBOUNDED：起点，UNBOUNDED PRECEDING 表示从前面的起点， UNBOUNDED FOLLOWING：表示到后面的终点
+ * 
+ * –其他AVG，MIN，MAX，和SUM用法一样。
+ */
+-- SUM
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2020-04-10' createtime,1 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-11' createtime,5 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-12' createtime,7 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-13' createtime,3 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-14' createtime,2 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-15' createtime,4 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-16' createtime,4 pv
+)
+
+SELECT cookieid,
+       createtime,
+       pv,
+       sum(pv) over(partition by cookieid order by createtime) AS pv1, -- 默认为从起点到当前行
+       sum(pv) over(partition by cookieid order by createtime rows between unbounded preceding and current row) AS pv2, -- 从起点到当前行，结果同pv1
+       sum(pv) over(partition by cookieid) as pv3, -- 分组内所有行
+       sum(pv) over(partition by cookieid order by createtime rows between 3 preceding and current row) AS pv4, -- 当前行+往前3行
+       sum(pv) over(partition by cookieid order by createtime rows between 3 preceding and 1 following) AS pv5, -- 当前行+往前3行+往后1行
+       sum(pv) over(partition by cookieid order by createtime rows between current row and unbounded following) AS pv6 -- 当前行+往后所有行
+  FROM lgcookie;
+
+-- AVG
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2020-04-10' createtime,1 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-11' createtime,5 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-12' createtime,7 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-13' createtime,3 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-14' createtime,2 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-15' createtime,4 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-16' createtime,4 pv
+)
+
+SELECT cookieid,
+       createtime,
+       pv,
+       avg(pv) over(partition by cookieid order by createtime) AS pv1, -- 默认为从起点到当前行
+       avg(pv) over(partition by cookieid order by createtime rows between unbounded preceding and current row) AS pv2, -- 从起点到当前行，结果同pv1
+       avg(pv) over(partition by cookieid) as pv3, -- 分组内所有行
+       avg(pv) over(partition by cookieid order by createtime rows between 3 preceding and current row) AS pv4, -- 当前行+往前3行
+       avg(pv) over(partition by cookieid order by createtime rows between 3 preceding and 1 following) AS pv5, -- 当前行+往前3行+往后1行
+       avg(pv) over(partition by cookieid order by createtime rows between current row and unbounded following) AS pv6 -- 当前行+往后所有行
+  FROM lgcookie;
+
+-- MIN
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2020-04-10' createtime,1 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-11' createtime,5 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-12' createtime,7 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-13' createtime,3 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-14' createtime,2 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-15' createtime,4 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-16' createtime,4 pv
+)
+
+SELECT cookieid,
+       createtime,
+       pv,
+       min(pv) over(partition by cookieid order by createtime) AS pv1, -- 默认为从起点到当前行
+       min(pv) over(partition by cookieid order by createtime rows between unbounded preceding and current row) AS pv2, -- 从起点到当前行，结果同pv1
+       min(pv) over(partition by cookieid) AS pv3, -- 分组内所有行
+       min(pv) over(partition by cookieid order by createtime rows between 3 preceding and current row) AS pv4, -- 当前行+往前3行
+       min(pv) over(partition by cookieid order by createtime rows between 3 preceding and 1 following) AS pv5, -- 当前行+往前3行+往后1行
+       min(pv) over(partition by cookieid order by createtime rows between current row and unbounded following) AS pv6 -- 当前行+往后所有行
+  FROM lgcookie;
+
+--MAX
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2020-04-10' createtime,1 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-11' createtime,5 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-12' createtime,7 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-13' createtime,3 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-14' createtime,2 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-15' createtime,4 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2020-04-16' createtime,4 pv
+)
+
+SELECT cookieid,
+       createtime,
+       pv,
+       max(pv) over(partition by cookieid order by createtime) AS pv1, -- 默认为从起点到当前行
+       max(pv) over(partition by cookieid order by createtime rows between unbounded preceding and current row) AS pv2, -- 从起点到当前行，结果同pv1
+       max(pv) over(partition by cookieid) AS pv3, -- 分组内所有行
+       max(pv) over(partition by cookieid order by createtime rows between 3 preceding and current row) AS pv4, -- 当前行+往前3行
+       max(pv) over(partition by cookieid order by createtime rows between 3 preceding and 1 following) AS pv5, -- 当前行+往前3行+往后1行
+       max(pv) over(partition by cookieid order by createtime rows between current row and unbounded following) AS pv6 -- 当前行+往后所有行
+  FROM lgcookie;
