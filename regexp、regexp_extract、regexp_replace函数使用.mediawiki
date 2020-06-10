@@ -1,0 +1,25 @@
+/**
+ * regexp
+ * str regexp regexp - 如果str匹配regexp则返回true,否则返回false
+ * 同义词：rlike
+ *
+ * regexp_extract
+ * regexp_extract(str,regexp [,idx]) - 提取与regexp匹配的组
+ *
+ * regexp_replace
+ * regexp_replace(str,regexp,rep) - 将与regexp匹配的str的所有子串替换为rep
+ *
+ */
+regexp_extract实例：
+set hive.exec.mode.local.auto=true;
+
+SELECT regexp_extract('100-200','([0-9]+)-([0-9]+)',1) str;
+-- 结果如下：
+100
+
+regexp_replace实例：
+SET hive.exec.mode.local.auto=true;
+
+SELECT regexp_replace('100-200','([0-9]+)','num') str;
+-- 结果如下：
+num-num
