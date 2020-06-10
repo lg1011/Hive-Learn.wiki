@@ -5,6 +5,8 @@
  * 如果count为正数，则返回最终分隔符左侧的所有内容（从左侧开始计算）。
  * 如果count为负数，则返回最终分隔符右侧的所有内容（从右侧开始计算）。
  * 在搜索delim时，Substring_index执行区分大小写的匹配。
+ *
+ * substring_index函数 Hive2.x支持，spark支持
  */
 set hive.exec.mode.local.auto=true;
 
