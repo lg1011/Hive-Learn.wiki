@@ -1,0 +1,80 @@
+/**
+ * regr_avgx
+ * egr_avgx(y,x) - 计算自变量的平均值。
+ * 该函数将任意一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 否则,它计算以下内容: AVG(X)
+ *
+ * regr_avgy
+ * regr_avgy(y,x) - 计算因变量的平均值。
+ * 该函数将任何一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 否则,它会计算以下内容: AVG(Y)
+ *
+ * regr_count
+ * regr_count(y,x) - 返回非空对的数量
+ * 该函数将任何一对数字类型作为参数,并返回long。
+ * 任何具有NULL的对都将被忽略。
+ *
+ * regr_intercept
+ * regr_intercept(y,x) - 返回回归线的y轴截距。
+ * 该函数将任何一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 如果N * SUM(x * x)= SUM(x)* SUM(x): 返回NULL。
+ * 否则,它计算以下内容: (SUM(y)* SUM(x * x)-SUM(X)* SUM(x * y))/(N * SUM(x * x)-SUM(x)* SUM( X) )
+ *
+ * regr_r2
+ * regr_r2(y,x) - 返回回归线的确定系数(也称为R平方或拟合度)。
+ * 该函数将任何一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 如果N * SUM(x * x)= SUM(x)* SUM(x): 返回NULL。
+ * 如果N * SUM(y * y)= SUM(y)* SUM(y): 返回1。
+ * 否则,它计算以下内容: POWER(N * SUM(x * y)-SUM(x)* SUM(y),2)/((N * SUM(x * x)-SUM(x)* SUM(x ))*(N * SUM(y * y)-SUM(y)* SUM(y)))
+ *
+ * regr_slope
+ * regr_slope(y,x) - 返回线性回归线的斜率
+ * 该函数将任意一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 如果N * SUM(x * x)= SUM(x)* SUM(x): 返回NULL(拟合将是垂直的)。
+ * 否则,它计算如下: (N * SUM(x * y)-SUM(x)* SUM(y))/(N * SUM(x * x)-SUM(x)* SUM(x))
+ *
+ * regr_sxx
+ * regr_sxx(y,x) - 辅助分析函数
+ * 该函数将任何一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 否则,它计算以下内容: SUM(x * x)-SUM(x)* SUM(x)/ N.
+ *
+ * regr_sxy
+ * regr_sxy(y,x) - 返回一个值,该值可用于评估回归模型的统计有效性。
+ * 该函数将任何一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 如果N * SUM(x * x)= SUM(x)* SUM(x): 返回NULL。
+ * 否则,它计算以下内容: SUM(x * y)-SUM(x)* SUM(y)/ N.
+ *
+ * regr_syy
+ * regr_syy(y,x) - 辅助分析函数
+ * 该函数将任何一对数字类型作为参数,并返回一个double。
+ * 任何具有NULL的对都将被忽略。
+ * 如果应用于空集: 返回NULL。
+ * 否则,它计算以下内容: SUM(y * y)-SUM(y)* SUM(y)/ N.
+ *
+ * Hive 2.x以上支持
+ */
+regr_avgx例子: 其他函数类似
+SET hive.exec.mode.local.auto=true;
+
+SELECT regr_avgx(y, x) x
+  FROM (
+SELECT 30 x, 1 y
+ UNION ALL
+SELECT 70 x, 2 y
+ UNION ALL
+SELECT 90 x, 3 y
+) a
