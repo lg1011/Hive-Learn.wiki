@@ -1,0 +1,17 @@
+/**
+ * sentences(str,lang,country) - 将str拆分成sentences数组,其中每个sentences都是一个单词数组。
+ * 'lang'和'country'参数是可选的,如果省略,则使用默认语言环境。
+ * 例如：
+ * > SELECT sentences('你好！我是UDF。')FROM src LIMIT 1;
+ * [["Hello","there"],["I","am","a","UDF"]]
+ * > SELECT句子(评论,语言)FROM movies;
+ * 不必要的标点符号(例如英语中的句点和逗号)会自动删除。
+ * 如果指定,lang 应该是两个字母的ISO-639语言代码(例如'en'),
+ * country 应该是两个字母的ISO-3166代码(例如'us')。
+ * 并非所有国家/地区和语言代码都受到完全支持,如果指定了不受支持的代码,则使用默认语言环境来处理该字符串。
+ */
+set hive.exec.mode.local.auto=true;
+
+SELECT sentences('你好，这是UDF！') str;
+-- 结果如下：
+[["你好","这是","UDF"]]
