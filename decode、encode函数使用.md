@@ -16,4 +16,5 @@ binary将字符串转换为二进制
 decode使用指定字符集解码二进制
 
 注：编码和解码的字符集要一致，否则是乱码
+
 SELECT decode(encode('我是谁', 'UTF-8'),'UTF-8') str;
