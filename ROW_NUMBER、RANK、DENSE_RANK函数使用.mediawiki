@@ -1,0 +1,49 @@
+/**
+ * ROW_NUMBER() –从1开始，按照顺序，生成分组内记录的序列
+ * 比如，按照pv降序排列，生成分组内每天的pv名次
+ * ROW_NUMBER() 的应用场景非常多，再比如，获取分组内排序第一的记录;获取一个session中的第一条refer等。
+ * RANK() 生成数据项在分组中的排名，排名相等会在名次中留下空位。如：两个名次并列第3名，则下一个名次从5开始。
+ * DENSE_RANK() 生成数据项在分组中的排名，排名相等不会在名次中留下空位。如：两个名次并列第3名，则下一个名次从4开始。
+ *
+ * 注：序列函数不支持WINDOW子句
+ */
+-- 添加本地执行模式，提高执行效率
+SET hive.exec.mode.local.auto=true;
+
+WITH lgcookie AS (
+SELECT 'cookie1' cookieid,'2015-04-10' createtime,1 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-11' createtime,5 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-12' createtime,7 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-13' createtime,3 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-14' createtime,2 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-15' createtime,4 pv
+ UNION ALL
+SELECT 'cookie1' cookieid,'2015-04-16' createtime,4 pv
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-10' createtime,2 pv
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-11' createtime,3 pv
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-12' createtime,5 pv
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-13' createtime,6 pv
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-14' createtime,3 pv
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-15' createtime,9 pv
+ UNION ALL
+SELECT 'cookie2' cookieid,'2015-04-16' createtime,7 pv
+)
+
+SELECT cookieid,
+       createtime,
+       pv,
+       rank() over(partition by cookieid order by pv desc) AS rn1,
+       dense_rank() over(partition by cookieid order by pv desc) AS rn2,
+       row_number() over(partition by cookieid order by pv desc) AS rn3
+  FROM lgcookie;
