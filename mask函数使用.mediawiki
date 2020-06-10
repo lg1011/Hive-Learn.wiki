@@ -1,0 +1,153 @@
+/**
+ * mask，处理数据脱敏很有用
+ * 掩盖给定值
+ * 示例: 
+ *    mask(ccn)
+ *    mask(ccn,'X','x','0')
+ *    mask(ccn,'x','x','x')
+ *  参数: 
+ *    mask(value,upperChar, lowerChar,digitChar,otherChar,numberChar,dayValue,monthValue,yearValue)
+ *      value - 要屏蔽的值。支持的类型: TINYINT,SMALLINT,INT,BIGINT,STRING,VARCHAR,CHAR,DATE
+ *      upperChar - 用大写字符替换大写字符的字符。指定-1以保留原始字符。默认值: 'X'
+ *      lowerChar - 用小写替换小写字符的字符。指定-1以保留原始字符。默认值: 'x'
+ *      digitChar - 用数字字符替换的字符。指定-1以保留原始字符。默认值: 'n'
+ *      otherChar - 用其替换所有其他字符的字符。指定-1以保留原始字符。默认值: -1
+ *      numberChar - 用数字替换数字的字符。有效值: 0-9。默认值: '1'
+ *      dayValue - 用日期替换日期字段的值。指定-1以保留原始值。有效值: 1-31。默认值: 1
+ *      monthValue - 用日期替换日期中的月份字段的值。指定-1以保留原始值。有效值: 0-11。默认值: 0
+ *      yearValue - 用日期替换年份字段的值。指定-1以保留原始值。默认值: 0
+ */
+/**
+ * 解释: 
+ *    'X' -> 替换大写字符(第二个参数)
+ *    'x' -> 替换小写字符(第三个参数)
+ *    '0' -> 替换数字字符(第四个参数)
+ *    '*' -> 替换其他所有字符(第五个参数)
+ *    0 -> 替换数字(第六个参数)
+ *    1 -> 替换日期中的day(第七个参数)
+ *    0 -> 替换日期中的month(第八个参数)
+ *    0 -> 替换日期中的year(第九个参数)
+ */
+SET hive.exec.mode.local.auto=true;
+
+select mask('今天的日期是 HAO kaixin2020-04-10','X','x','0','*',0,1,0,0) str;
+-- 结果如下: *******XXX*xxxxxxnnnn*nn*nn
+select mask(189,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 0
+select mask(current_date,'X','x','n','*',0,9,1,2) str;
+-- 结果如下: 1902-02-09 00:00:00.000
+
+/**
+ * mask_first_n
+ * 掩盖值的前n个字符
+ * 示例: 
+ *    mask_first_n(ccn,8)
+ *    mask_first_n(ccn,8,'x','x','x')
+ *  参数: 
+ *    mask(value,charCount,upperChar,lowerChar,digitChar,otherChar, numberChar)
+ *      value - 要屏蔽的值。支持的类型: TINYINT,SMALLINT,INT,BIGINT,STRING,VARCHAR,CHAR
+ *      charCount - 字符数。默认值: 4
+ *      upperChar - 用大写字符替换大写字符的字符。指定-1以保留原始字符。默认值: 'X'
+ *      lowerChar - 用小写替换小写字符的字符。指定-1以保留原始字符。默认值: 'x'
+ *      digitChar - 用数字字符替换的字符。指定-1以保留原始字符。默认值: 'n'
+ *      otherChar - 用其替换所有其他字符的字符。指定-1以保留原始字符。默认值: -1
+ *      numberChar - 用数字替换数字的字符。有效值: 0-9。默认值: '1'
+ */
+SET hive.exec.mode.local.auto=true;
+
+select mask_first_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
+-- 结果如下: **的日期是 HAO kaixin2020-04-10
+select mask_first_n(189,1,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 89
+select mask_first_n(current_date,4,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
+
+/**
+ * mask_hash
+ * 返回给定值的哈希值
+ * 示例: 
+ *    mask_hash(value)
+ * 参数: 
+ *    value - 要掩码的值。支持的类型: STRING,VARCHAR,CHAR
+ */
+SET hive.exec.mode.local.auto=true;
+
+select mask_hash('苹果') str;
+-- 结果如下: e6803e21b9c61f9ab3d04088638cecd2
+
+/**
+ * mask_last_n
+ * 屏蔽值的最后n个字符
+ * 示例: 
+ *    mask_last_n(ccn,8)
+ *    mask_last_n(ccn,8,'x','x','x')
+ * 参数: 
+ *    mask_last_n(value,charCount,upperChar,lowerChar,digitChar,otherChar, numberChar)
+ *      value - 要屏蔽的值。支持的类型: TINYINT,SMALLINT,INT,BIGINT,STRING,VARCHAR,CHAR
+ *      charCount - 字符数。默认值: 4
+ *      upperChar - 用大写字符替换大写字符的字符。指定-1以保留原始字符。默认值: 'X'
+ *      lowerChar - 用小写替换小写字符的字符。指定-1以保留原始字符。默认值: 'x'
+ *      digitChar - 用数字字符替换的字符。指定-1以保留原始字符。默认值: 'n'
+ *      otherChar - 用其替换所有其他字符的字符。指定-1以保留原始字符。默认值: -1
+ *      numberChar - 用数字替换数字的字符。有效值: 0-9。默认值: '1'
+ */
+SET hive.exec.mode.local.auto=true;
+
+select mask_last_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
+-- 结果如下: 今天的日期是 HAO kaixin2020-04-00
+select mask_last_n(189,1,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 180
+select mask_last_n(current_date,4,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
+
+
+/**
+ * mask_show_first_n
+ * 掩码除了值的前n个字符以外的所有字符
+ * 示例: 
+ *    mask_show_first_n(ccn,8)
+ *    mask_show_first_n(ccn,8,'x','x','x')
+ * 参数: 
+ *    mask_show_first_n(value,charCount,upperChar,lowerChar,digitChar,otherChar ,numberChar)
+ *      value - 要屏蔽的值。支持的类型: TINYINT,SMALLINT,INT,BIGINT,STRING,VARCHAR,CHAR
+ *      charCount - 字符数。默认值: 4
+ *      upperChar - 用大写字符替换大写字符的字符。指定-1以保留原始字符。默认值: 'X'
+ *      lowerChar - 用小写替换小写字符的字符。指定-1以保留原始字符。默认值: 'x'
+ *      digitChar - 用数字字符替换的字符。指定-1以保留原始字符。默认值: 'n'
+ *      otherChar - 用其替换所有其他字符的字符。指定-1以保留原始字符。默认值: -1
+ *      numberChar - 用数字替换数字的字符。有效值: 0-9。默认值: '1'
+ */
+SET hive.exec.mode.local.auto=true;
+
+select mask_show_first_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
+-- 结果如下: 今天*****XXX*xxxxxx0000*00*00
+select mask_show_first_n(189,1,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 100
+select mask_show_first_n(current_date,4,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
+
+
+/**
+ * mask_show_last_n
+ * 掩码除了值的最后n个字符之外的所有
+ * 例子: 
+ *    mask_show_last_n(ccn,8)
+ *    mask_show_last_n(ccn,8,'x','x','x')
+ * 参数: 
+ *    mask_show_last_n(value,charCount,upperChar,lowerChar,digitChar,otherChar ,numberChar)
+ *      value - 要屏蔽的值。支持的类型: TINYINT,SMALLINT,INT,BIGINT,STRING,VARCHAR,CHAR
+ *      charCount - 字符数。默认值: 4
+ *      upperChar - 用大写字符替换大写字符的字符。指定-1以保留原始字符。默认值: 'X'
+ *      lowerChar - 用小写替换小写字符的字符。指定-1以保留原始字符。默认值: 'x'
+ *      digitChar - 用数字字符替换的字符。指定-1以保留原始字符。默认值: 'n'
+ *      otherChar - 用其替换所有其他字符的字符。指定-1以保留原始字符。默认值: -1
+ *      numberChar - 用数字替换数字的字符。有效值: 0-9。默认值: '1'
+ */
+SET hive.exec.mode.local.auto=true;
+
+select mask_show_last_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
+-- 结果如下: *******XXX*xxxxxx0000*00*10
+select mask_show_last_n(189,1,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 9
+select mask_show_last_n(current_date,4,'X','x','n','*',0,1,0,0) str;
+-- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
