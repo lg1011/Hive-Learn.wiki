@@ -1,0 +1,34 @@
+/**
+ * sort_array(array(obj1,obj2,...)) - 根据数组元素的自然顺序按升序对输入数组进行排序。
+ * 示例：
+ *   > SELECT sort_array(array('b','d','c','a')) FROM src LIMIT 1;
+ *   'A B C D'
+ *
+ * sort_array_by(array(obj1,obj2,...),'f1','f2',...,['ASC','DESC']) - 按用户指定的顺序(ASC,DESC)对输入元组数组进行排序by desired field [s] name如果用户未提及排序顺序,则dafault排序顺序为升序
+ * 示例：
+ *   > SELECT sort_array_by(array(struct('g',100),struct('b',200)),'col1 ','ASC') from src LIMIT 1;
+ *   阵列(结构('B',200),结构('G',100))
+ *
+ * 注：其中sort_array_by在hive2.x以上才支持，spark不支持
+ */
+-- sort_array
+set hive.exec.mode.local.auto=true;
+
+SELECT sort_array(array(struct('g',100),struct('b',200))) str;
+-- 结果如下：
+[{"col1":"b","col2":200},{"col1":"g","col2":100}]
+
+SELECT sort_array(array('b','d','c','a')) str;
+-- 结果如下：
+["a","b","c","d"]
+
+-- sort_array_by
+set hive.exec.mode.local.auto=true;
+
+SELECT sort_array_by(array(struct('g',100),struct('b',200)),'col1','DESC') str;
+-- 结果如下：
+[{"col1":"g","col2":100},{"col1":"b","col2":200}]
+
+SELECT sort_array_by(array(struct('g',100),struct('b',200)),'col1','ASC') str;
+-- 结果如下：
+[{"col1":"b","col2":200},{"col1":"g","col2":100}]
