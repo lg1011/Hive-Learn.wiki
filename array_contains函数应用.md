@@ -5,6 +5,7 @@
  * 在Spark中执行，value类型与array类型可以不一致
  * 作用：判断数组是否包含传入的值
  */
+
 -- 使用Spark执行，不会报错
 SELECT array_contains(array('小王','小夏','小明'), 2) str;  -- false
 
