@@ -1,0 +1,24 @@
+// PERCENT_RANK 分组内当前行的RANK值-1/分组内总行数-1
+// 注：序列函数不支持WINDOW子句
+WITH emp AS (
+SELECT 'd1' dept, 'user1' userid, 1000 sal
+ UNION ALL
+SELECT 'd1' dept, 'user2' userid,2000 sal
+ UNION ALL
+SELECT 'd1' dept, 'user3' userid,3000 sal
+ UNION ALL
+SELECT 'd2' dept, 'user4' userid,4000 sal
+ UNION ALL
+SELECT 'd2' dept, 'user5' userid,5000 sal
+)
+
+SELECT dept,
+       userid,
+       sal,
+       cume_dist() over(order by sal) rn1,
+       cume_dist() over(partition by dept order by sal) rn2,
+       percent_rank() over(order by sal) rn3,
+       rank() over(order by sal) rn4,
+       sum(1) over(partition by null) rn5,
+       percent_rank() over(partition by dept order by sal) rn6
+  FROM emp;
