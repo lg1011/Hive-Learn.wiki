@@ -13,11 +13,8 @@ SELECT district,
  GROUP BY district;
 
 district	key	value
-
 武侯区	["成都市"]	["武侯区"]
-
 锦江区	["成都市"]	["锦江区"]
-
 双流区	["成都市"]	["双流区"]
 
 WITH t AS (
@@ -35,9 +32,6 @@ SELECT district,
  GROUP BY district;
 
 district key value
-
 武侯区	成都市	武侯区
-
 锦江区	成都市	锦江区
-
 双流区	成都市	双流区
