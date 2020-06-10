@@ -1,0 +1,45 @@
+/**
+ * parse_url(url,partToExtract [,key]) - 从URL中提取
+ * 键: HOST,PATH,QUERY,REF,PROTOCOL,AUTHORITY,FILE,USERINFO
+ * HOST: 提取服务器域名(主机地址)
+ * PATH: 指明服务器上某资源的位置(一般用来表示主机上的一个目录或文件地址)
+ * QUERY: 查询(用于给动态网页(如使用CGI、ISAPI、PHP/JSP/ASP/ASP.NET等技术制作的网页)传递参数,可有多个参数,用"&"符号隔开,每个参数的名和值用"="符号隔开)
+ * PROTOCOL: 协议
+ * FILE: 文件地址
+ * 键指定要提取的查询
+ */
+SET hive.exec.mode.local.auto=true;
+
+SELECT parse_url('http://facebook.com/path/p1.php?query=1', 'HOST') str;
+-- 结果值如下:提取HOST
+facebook.com
+
+SELECT parse_url('http://facebook.com/path/p1.php?query=1', 'PATH') str;
+-- 结果值如下:提取PATH
+/path/p1.php
+
+SELECT parse_url('http://facebook.com/path/p1.php?query=1', 'QUERY') str;
+-- 结果值如下:提取QUERY
+query=1
+
+SELECT parse_url('http://facebook.com/path/p1.php?query=1', 'PROTOCOL') str;
+-- 结果值如下:提取PROTOCOL
+http
+
+SELECT parse_url('http://facebook.com/path/p1.php?query=1', 'AUTHORITY') str;
+-- 结果值如下:提取AUTHORITY
+facebook.com
+
+SELECT parse_url('http://facebook.com/path/p1.php?query=1', 'FILE') str;
+-- 结果值如下:提取FILE
+/path/p1.php?query=1
+
+/**
+ * parse_url_tuple(url,partname1,partname2,...,partnameN) - 从URL中提取N(N> = 1)个部分。
+ * 它需要一个URL和一个或多个部件名,并返回一个元组。所有输入参数和输出列类型都是字符串。
+ * 部件名称: HOST,PATH,QUERY,REF,PROTOCOL,AUTHORITY,FILE,USERINFO,QUERY:<KEY_NAME>
+ * 注意:键名区分大小写,不应包含不必要的空格。
+ */
+SET hive.exec.mode.local.auto=true;
+
+SELECT parse_url_tuple('http://facebook.com/path/p1.php?query=1', 'HOST','PATH');
