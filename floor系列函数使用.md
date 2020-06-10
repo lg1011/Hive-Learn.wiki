@@ -9,7 +9,7 @@
  * floor_week(param) - 返回一周的时间戳粒度，param需要是一个时间戳值
  * floor_year(param) - 返回一年的时间戳粒度，param需要是一个时间戳值
  * 
- * 注：只有floor是spark和hive共有的，其他的都是hive特有
+ * 注：只有floor是spark和hive共有的。其他的都是hive特有，且hive需要为2.x版本才支持。
  */
 
 SET hive.exec.mode.local.auto=true;
