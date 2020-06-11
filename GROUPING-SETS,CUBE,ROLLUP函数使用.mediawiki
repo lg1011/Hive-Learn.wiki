@@ -19,33 +19,33 @@
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie1' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie1' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie5' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-12' p_date,'cookie7' cookieid
+SELECT '2020-03' data_ym,'2020-03-12' p_date,'cookie7' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie2' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie3' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie5' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie6' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie6' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie1' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie1' cookieid
 )
 
 SELECT data_ym,
@@ -62,33 +62,33 @@ SELECT data_ym,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie1' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie1' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie5' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-12' p_date,'cookie7' cookieid
+SELECT '2020-03' data_ym,'2020-03-12' p_date,'cookie7' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie2' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie3' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie5' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie6' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie6' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie1' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie1' cookieid
 )
 
 SELECT data_ym,
@@ -104,33 +104,33 @@ SELECT data_ym,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie1' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie1' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie5' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-12' p_date,'cookie7' cookieid
+SELECT '2020-03' data_ym,'2020-03-12' p_date,'cookie7' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie2' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie3' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie5' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie6' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie6' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie1' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie1' cookieid
 )
 
 SELECT data_ym,
@@ -146,33 +146,33 @@ SELECT data_ym,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie1' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie1' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie5' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-12' p_date,'cookie7' cookieid
+SELECT '2020-03' data_ym,'2020-03-12' p_date,'cookie7' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie4' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie4' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie2' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-03' data_ym,'2015-03-10' p_date,'cookie3' cookieid
+SELECT '2020-03' data_ym,'2020-03-10' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-12' p_date,'cookie5' cookieid
+SELECT '2020-04' data_ym,'2020-04-12' p_date,'cookie5' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-13' p_date,'cookie6' cookieid
+SELECT '2020-04' data_ym,'2020-04-13' p_date,'cookie6' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie3' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie3' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-15' p_date,'cookie2' cookieid
+SELECT '2020-04' data_ym,'2020-04-15' p_date,'cookie2' cookieid
  UNION ALL
-SELECT '2015-04' data_ym,'2015-04-16' p_date,'cookie1' cookieid
+SELECT '2020-04' data_ym,'2020-04-16' p_date,'cookie1' cookieid
 )
 
 SELECT data_ym,
