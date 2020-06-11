@@ -1,0 +1,85 @@
+/**
+ * SQL中主要部分是
+ * 1、给定一个日期初始值表
+ * 2、给定一个序列表
+ * 3、步骤1和步骤2笛卡尔积关联，使用date_add函数生成日期列表
+ * 4、根据日期列表写自己的逻辑
+ *
+ * 注意：由于某些年份最后一周会达到53周，但是正常来说一年是52周，对于某些日期需要手动判断
+ * 如：'2018-12-31','2019-12-30','2024-12-30','2025-12-29'这些日期应该归为53周，不然他们会跳到第一周，排序就会不准确
+ */
+create table szq.DIM_CALENDAR_INFO(
+ dt_year int COMMENT '数据年',
+ dt_quarter int COMMENT '数据季度',
+ dt_month int COMMENT '数据月',
+ dt_week int COMMENT '数据周',
+ dt_date string COMMENT '数据日期',
+ dt_week_date string COMMENT '周日期',
+ dt_short_date string COMMENT '格式化周日期'
+) COMMENT 'DIM_日期维度表';
+
+SET hive.exec.mode.local.auto=true;
+
+WITH dt AS (
+SELECT '2020-04-01' dt_date
+), seq AS (
+SELECT 0 AS dt_no 
+ UNION 
+SELECT 1 AS dt_no 
+ UNION 
+SELECT 2 AS dt_no 
+ UNION 
+SELECT 3 AS dt_no 
+ UNION 
+SELECT 4 AS dt_no 
+ UNION 
+SELECT 5 AS dt_no 
+ UNION 
+SELECT 6 AS dt_no 
+ UNION 
+SELECT 7 AS dt_no 
+ UNION 
+SELECT 8 AS dt_no 
+ UNION 
+SELECT 9 AS dt_no 
+ UNION 
+SELECT 10 AS dt_no 
+ UNION 
+SELECT 11 AS dt_no 
+ UNION 
+SELECT 12 AS dt_no 
+ UNION 
+SELECT 13 AS dt_no 
+ UNION 
+SELECT 14 AS dt_no
+), dates AS (
+SELECT substr(date_add(dt.dt_date,seq.dt_no),1,10) str
+  FROM dt, seq
+), dt_week AS (
+SELECT str dt_day,dayofweek(str) dt_week,
+       case when dayofweek(str)=7 then 2
+            when dayofweek(str)=6 then 3
+            when dayofweek(str)=5 then 4
+            when dayofweek(str)=4 then 5
+            when dayofweek(str)=3 then 6
+         else dayofweek(str)
+          end dt_week1,
+       quarter(str) dt_quarter
+  FROM dates
+), result AS (
+SELECT dt_day,case when dt_week=2 then dt_day else date_add(dt_day,dt_week1) end dt_week_day,dt_week,dt_quarter
+  FROM dt_week
+)
+
+INSERT OVERWRITE TABLE szq.DIM_CALENDAR_INFO
+SELECT year(dt_week_day) dt_year,
+       dt_quarter,
+       month(dt_week_day) dt_month,
+       case when dt_week_day in ('2018-12-31','2019-12-30','2024-12-30','2025-12-29') then 53
+        else weekofyear(dt_week_day)
+         end dt_week,
+       dt_day dt_date,
+       dt_week_day dt_week_date,
+       concat(month(dt_week_day),'月',day(dt_week_day),'日') dt_short_date
+  FROM result
+ ORDER BY dt_day;
