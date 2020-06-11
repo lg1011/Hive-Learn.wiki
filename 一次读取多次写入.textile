@@ -1,0 +1,23 @@
+-- 缓存表到内存
+cache table DW_CAR_QUALIFIED_NOSTORAGE_LIST_TEMP as select * from dw.DW_CAR_QUALIFIED_NOSTORAGE_LIST_TEMP;
+
+-- 一读多写
+FROM DW_CAR_QUALIFIED_NOSTORAGE_LIST_TEMP
+INSERT OVERWRITE TABLE dw.DW_CAR_QUALIFIED_NOSTORAGE_LIST_TEMP_M
+PARTITION(p_year,p_month)
+SELECT *,row_number() over(partition by sernr order by datum DESC, uzeit DESC, obknr DESC) rn,
+       year('2019-06-30') p_year,month('2019-06-30') p_month
+ WHERE datum <= '2019-06-30'
+INSERT OVERWRITE TABLE dw.DW_CAR_QUALIFIED_NOSTORAGE_LIST_TEMP_M
+PARTITION(p_year,p_month)
+SELECT *,row_number() over(partition by sernr order by datum DESC, uzeit DESC, obknr DESC) rn,
+       year('2019-07-31') p_year,month('2019-07-31') p_month
+ WHERE datum <= '2019-07-31'
+INSERT OVERWRITE TABLE dw.DW_CAR_QUALIFIED_NOSTORAGE_LIST_TEMP_M
+PARTITION(p_year,p_month)
+SELECT *,row_number() over(partition by sernr order by datum DESC, uzeit DESC, obknr DESC) rn,
+       year('2019-08-31') p_year,month('2019-08-31') p_month
+ WHERE datum <= '2019-08-31';
+
+-- 释放内存中的表
+uncache table DW_CAR_QUALIFIED_NOSTORAGE_LIST_TEMP;
