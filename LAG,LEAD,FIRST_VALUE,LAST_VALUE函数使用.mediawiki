@@ -11,33 +11,33 @@
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:02' createtime,'url2' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:00' createtime,'url1' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:03:04' createtime,'1url3' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:05' createtime,'url6' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+SELECT 'cookie1' cookieid,'2020-04-10 11:00:00' createtime,'url7' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:10:00' createtime,'url4' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:01' createtime,'url5' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:02' createtime,'url22' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:00' createtime,'url11' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:03:04' createtime,'1url33' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:05' createtime,'url66' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+SELECT 'cookie2' cookieid,'2020-04-10 11:00:00' createtime,'url77' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:10:00' createtime,'url44' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:01' createtime,'url55' url
 )
 
 SELECT cookieid,
@@ -59,33 +59,33 @@ SELECT cookieid,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:02' createtime,'url2' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:00' createtime,'url1' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:03:04' createtime,'1url3' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:05' createtime,'url6' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+SELECT 'cookie1' cookieid,'2020-04-10 11:00:00' createtime,'url7' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:10:00' createtime,'url4' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:01' createtime,'url5' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:02' createtime,'url22' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:00' createtime,'url11' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:03:04' createtime,'1url33' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:05' createtime,'url66' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+SELECT 'cookie2' cookieid,'2020-04-10 11:00:00' createtime,'url77' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:10:00' createtime,'url44' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:01' createtime,'url55' url
 )
 
 SELECT cookieid,
@@ -101,33 +101,33 @@ SELECT cookieid,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:02' createtime,'url2' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:00' createtime,'url1' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:03:04' createtime,'1url3' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:05' createtime,'url6' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+SELECT 'cookie1' cookieid,'2020-04-10 11:00:00' createtime,'url7' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:10:00' createtime,'url4' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:01' createtime,'url5' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:02' createtime,'url22' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:00' createtime,'url11' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:03:04' createtime,'1url33' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:05' createtime,'url66' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+SELECT 'cookie2' cookieid,'2020-04-10 11:00:00' createtime,'url77' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:10:00' createtime,'url44' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:01' createtime,'url55' url
 )
 
 SELECT cookieid,
@@ -142,33 +142,33 @@ SELECT cookieid,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:02' createtime,'url2' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:00' createtime,'url1' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:03:04' createtime,'1url3' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:05' createtime,'url6' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+SELECT 'cookie1' cookieid,'2020-04-10 11:00:00' createtime,'url7' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:10:00' createtime,'url4' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:01' createtime,'url5' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:02' createtime,'url22' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:00' createtime,'url11' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:03:04' createtime,'1url33' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:05' createtime,'url66' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+SELECT 'cookie2' cookieid,'2020-04-10 11:00:00' createtime,'url77' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:10:00' createtime,'url44' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:01' createtime,'url55' url
 )
 
 SELECT cookieid,
@@ -182,33 +182,33 @@ SELECT cookieid,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:02' createtime,'url2' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:00' createtime,'url1' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:03:04' createtime,'1url3' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:05' createtime,'url6' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+SELECT 'cookie1' cookieid,'2020-04-10 11:00:00' createtime,'url7' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:10:00' createtime,'url4' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:01' createtime,'url5' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:02' createtime,'url22' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:00' createtime,'url11' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:03:04' createtime,'1url33' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:05' createtime,'url66' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+SELECT 'cookie2' cookieid,'2020-04-10 11:00:00' createtime,'url77' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:10:00' createtime,'url44' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:01' createtime,'url55' url
 )
 
 SELECT cookieid,
@@ -222,33 +222,33 @@ SELECT cookieid,
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:02' createtime,'url2' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:02' createtime,'url2' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:00:00' createtime,'url1' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:00:00' createtime,'url1' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:03:04' createtime,'1url3' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:03:04' createtime,'1url3' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:05' createtime,'url6' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:05' createtime,'url6' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 11:00:00' createtime,'url7' url
+SELECT 'cookie1' cookieid,'2020-04-10 11:00:00' createtime,'url7' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:10:00' createtime,'url4' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:10:00' createtime,'url4' url
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-10 10:50:01' createtime,'url5' url
+SELECT 'cookie1' cookieid,'2020-04-10 10:50:01' createtime,'url5' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:02' createtime,'url22' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:02' createtime,'url22' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:00:00' createtime,'url11' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:00:00' createtime,'url11' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:03:04' createtime,'1url33' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:03:04' createtime,'1url33' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:05' createtime,'url66' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:05' createtime,'url66' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 11:00:00' createtime,'url77' url
+SELECT 'cookie2' cookieid,'2020-04-10 11:00:00' createtime,'url77' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:10:00' createtime,'url44' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:10:00' createtime,'url44' url
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10 10:50:01' createtime,'url55' url
+SELECT 'cookie2' cookieid,'2020-04-10 10:50:01' createtime,'url55' url
 )
 
 SELECT cookieid,
