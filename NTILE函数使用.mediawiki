@@ -10,33 +10,33 @@
 SET hive.exec.mode.local.auto=true;
 
 WITH lgcookie AS (
-SELECT 'cookie1' cookieid,'2015-04-10' createtime,1 pv
+SELECT 'cookie1' cookieid,'2020-04-10' createtime,1 pv
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-11' createtime,5 pv
+SELECT 'cookie1' cookieid,'2020-04-11' createtime,5 pv
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-12' createtime,7 pv
+SELECT 'cookie1' cookieid,'2020-04-12' createtime,7 pv
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-13' createtime,3 pv
+SELECT 'cookie1' cookieid,'2020-04-13' createtime,3 pv
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-14' createtime,2 pv
+SELECT 'cookie1' cookieid,'2020-04-14' createtime,2 pv
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-15' createtime,4 pv
+SELECT 'cookie1' cookieid,'2020-04-15' createtime,4 pv
  UNION ALL
-SELECT 'cookie1' cookieid,'2015-04-16' createtime,4 pv
+SELECT 'cookie1' cookieid,'2020-04-16' createtime,4 pv
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-10' createtime,2 pv
+SELECT 'cookie2' cookieid,'2020-04-10' createtime,2 pv
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-11' createtime,3 pv
+SELECT 'cookie2' cookieid,'2020-04-11' createtime,3 pv
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-12' createtime,5 pv
+SELECT 'cookie2' cookieid,'2020-04-12' createtime,5 pv
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-13' createtime,6 pv
+SELECT 'cookie2' cookieid,'2020-04-13' createtime,6 pv
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-14' createtime,3 pv
+SELECT 'cookie2' cookieid,'2020-04-14' createtime,3 pv
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-15' createtime,9 pv
+SELECT 'cookie2' cookieid,'2020-04-15' createtime,9 pv
  UNION ALL
-SELECT 'cookie2' cookieid,'2015-04-16' createtime,7 pv
+SELECT 'cookie2' cookieid,'2020-04-16' createtime,7 pv
 )
 
 SELECT cookieid,
