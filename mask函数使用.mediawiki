@@ -32,8 +32,10 @@ SET hive.exec.mode.local.auto=true;
 
 select mask('今天的日期是 HAO kaixin2020-04-10','X','x','0','*',0,1,0,0) str;
 -- 结果如下: *******XXX*xxxxxxnnnn*nn*nn
+
 select mask(189,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 0
+
 select mask(current_date,'X','x','n','*',0,9,1,2) str;
 -- 结果如下: 1902-02-09 00:00:00.000
 
@@ -57,8 +59,10 @@ SET hive.exec.mode.local.auto=true;
 
 select mask_first_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
 -- 结果如下: **的日期是 HAO kaixin2020-04-10
+
 select mask_first_n(189,1,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 89
+
 select mask_first_n(current_date,4,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
 
@@ -95,8 +99,10 @@ SET hive.exec.mode.local.auto=true;
 
 select mask_last_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
 -- 结果如下: 今天的日期是 HAO kaixin2020-04-00
+
 select mask_last_n(189,1,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 180
+
 select mask_last_n(current_date,4,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
 
@@ -121,8 +127,10 @@ SET hive.exec.mode.local.auto=true;
 
 select mask_show_first_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
 -- 结果如下: 今天*****XXX*xxxxxx0000*00*00
+
 select mask_show_first_n(189,1,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 100
+
 select mask_show_first_n(current_date,4,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
 
@@ -147,7 +155,9 @@ SET hive.exec.mode.local.auto=true;
 
 select mask_show_last_n('今天的日期是 HAO kaixin2020-04-10',2,'X','x','0','*',0,1,0,0) str;
 -- 结果如下: *******XXX*xxxxxx0000*00*10
+
 select mask_show_last_n(189,1,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 9
+
 select mask_show_last_n(current_date,4,'X','x','n','*',0,1,0,0) str;
 -- 结果如下: 由于不支持DATE类型,所以返回默认值 -> 1900-01-01 00:00:00.000
