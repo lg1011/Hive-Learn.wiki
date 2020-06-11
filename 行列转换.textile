@@ -1,0 +1,65 @@
+/**
+ * 行转列
+ * 把相同user_id的order_id按照逗号转为一行
+ * 使用函数：concat_ws(',',collect_set(column))  
+ * 说明：collect_list 不去重，collect_set 去重。 column的数据类型要求是string
+*/
+with line_to_col as (
+select 104399 user_id,1715131 order_id
+ union
+select 104399 user_id,2105395 order_id
+ union
+select 104399 user_id,1758844 order_id
+ union
+select 104399 user_id,981085 order_id
+ union
+select 104399 user_id,2444143 order_id
+ union
+select 104399 user_id,1458638 order_id
+ union
+select 104399 user_id,968412 order_id
+ union
+select 104400 user_id,1609001 order_id
+ union
+select 104400 user_id,2986088 order_id
+ union
+select 104400 user_id,1795054 order_id
+)
+
+select user_id,
+concat_ws(',',collect_list(cast(order_id as string))) as order_value 
+from line_to_col
+group by user_id;
+
+//结果
+user_id     order_value
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143
+104400		1609001,1795054,2986088
+
+/**
+ * 列转行
+ * 将order_value的每条记录切割为单元素
+*/
+
+with col_to_line as (
+select 104399 user_id,'968412,981085,1458638,1715131,1758844,2105395,2444143' order_id
+ union
+select 104400 user_id,'1609001,1795054,2986088' order_id
+)
+
+select user_id,order_value,order_id
+from col_to_line
+lateral view explode(split(order_value,',')) num as order_id;
+
+//结果
+user_id     order_value    						order_id
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143	968412
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143	981085
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143	1458638
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143	1715131
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143	1758844
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143	2105395
+104399		968412,981085,1458638,1715131,1758844,2105395,2444143	2444143
+104400		1609001,1795054,2986088					1609001
+104400		1609001,1795054,2986088					1795054
+104400		1609001,1795054,2986088					2986088
